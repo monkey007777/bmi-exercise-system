@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - BMI Fit</title>
+<style>
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+    display: flex;
+    background-color: #0f172a;
+    color: white;
+    height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background-color: #020617;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    color: #22c55e;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #22c55e;
+    color: black;
+    font-weight: bold;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.main h1 {
+    margin-bottom: 30px;
+}
+
+/* ===== CARD ===== */
+.card {
+    background-color: #020617;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 500px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+}
+
+/* ===== INPUT FIELDS ===== */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #22c55e;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #16a34a;
+}
+
+/* ===== BMI RESULT STYLING ===== */
+.bmi-result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.underweight { background-color: #3b82f6; color: white; }   /* blue */
+.normal { background-color: #22c55e; color: black; }       /* green */
+.overweight { background-color: #facc15; color: black; }   /* yellow */
+.obese { background-color: #ef4444; color: white; }        /* red */
+
+/* ===== RECOMMENDATION LIST ===== */
+.recommendation ul {
+    margin-top: 10px;
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.recommendation li {
+    margin: 5px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>BMI Fit</h2>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('profile') }}">Profile Settings</a>
+    <a href="{{ url_for('support') }}">Support</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<div class="main">
+    <h1>Welcome, {{ user.firstname }}!</h1>
+
+    <!-- BMI SECTION -->
+    <div class="card">
+        <h3>Check Your BMI</h3>
+        <form method="POST">
+            <input type="number" name="weight" placeholder="Enter Weight (kg)" required>
+            <input type="number" name="height" placeholder="Enter Height (cm)" required>
+            <button type="submit">Check BMI</button>
+        </form>
+
+        {% if bmi %}
+        <div class="bmi-result {% if bmi_category == 'Underweight' %}underweight{% elif bmi_category == 'Normal weight' %}normal{% elif bmi_category == 'Overweight' %}overweight{% else %}obese{% endif %}">
+            Your BMI: {{ bmi }} <br>
+            Category: {{ bmi_category }}
+        </div>
+
+        <div class="recommendation">
+            <h4>Exercise Recommendations:</h4>
+            <ul>
+                {% for rec in recommendation %}
+                <li>{{ rec }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- DONATION -->
+    <div class="card">
+        <h3>Support Us</h3>
+        <p>Help us improve this system by making a donation.</p>
+        <a href="{{ url_for('donate') }}"><button>Donate</button></a>
+    </div>
+</div>
+
+</body>
+</html>

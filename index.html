@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Fit Homepage</title>
+<style>
+body{background:#0f172a;color:white;font-family:Arial,sans-serif;text-align:center;margin:0;padding:0;}
+nav{background:#020617;padding:20px;}
+nav a{color:white;margin:0 15px;text-decoration:none;}
+nav a:hover{color:#22c55e;}
+.hero{padding:100px 20px;}
+.btn{padding:12px 25px;background:#22c55e;color:black;border:none;border-radius:5px;text-decoration:none;}
+.btn:hover{background:#16a34a;}
+</style>
+</head>
+<body>
+<nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('signup') }}">Sign Up</a>
+    <a href="{{ url_for('login') }}">Login</a>
+</nav>
+
+<div class="hero">
+    <h1>Smart BMI & Fitness Guidance</h1>
+    <p>Check your BMI and get personalized workout recommendations.</p>
+    <a class="btn" href="{{ url_for('signup') }}">Get Started</a>
+</div>
+</body>
+</html>
